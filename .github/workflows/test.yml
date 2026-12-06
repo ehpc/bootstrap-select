@@ -12,5 +12,17 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - run: npm install --ignore-scripts --no-save --no-package-lock jsdom@26.1.0 bootstrap@3.4.1
+      - run: npm install --package-lock-only --ignore-scripts --no-audit
+      - run: npm audit --audit-level=low
+      - run: npm install --ignore-scripts --no-save --no-package-lock jsdom@26.1.0 bootstrap@3.4.1 playwright@1.52.0
       - run: node test-select.js
+      - run: npx playwright install --with-deps chromium
+      - name: Fetch Bootstrap 2 fixture
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/twbs/bootstrap/b4c4072679943773a7582daa63f545ba818fa627/js/bootstrap-dropdown.js -o "$RUNNER_TEMP/bootstrap2.js"
+          curl -fsSL https://raw.githubusercontent.com/twbs/bootstrap/b4c4072679943773a7582daa63f545ba818fa627/docs/assets/css/bootstrap.css -o "$RUNNER_TEMP/bootstrap2.css"
+      - name: Exercise both supported Bootstrap versions in Chromium
+        env:
+          BOOTSTRAP2_JS: ${{ runner.temp }}/bootstrap2.js
+          BOOTSTRAP2_CSS: ${{ runner.temp }}/bootstrap2.css
+        run: node test-select-browser.js

@@ -17,6 +17,11 @@ See a Bootstrap 3.0.2 example [here](http://silviomoreto.github.com/bootstrap-se
 
 ## Usage
 
+The supported jQuery dependency is 3.5 or later in the 3.x series. This
+security update drops the older jQuery 1.x dependency and its Internet Explorer
+8 support; jQuery 3.x supports Internet Explorer 9 and later. Browser support
+also depends on the Bootstrap version in use.
+
 Create your `<select>` with the `.selectpicker` class.
 
     <select class="selectpicker">
